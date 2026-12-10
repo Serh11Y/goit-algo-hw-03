@@ -1,25 +1,20 @@
-
-# we are importing necessary module
 from datetime import datetime
 
-# This function calculates the number of days from the input date to today
 def get_days_from_today(input_date):
-        datetime_object = datetime.strptime(input_date, '%Y-%m-%d')
-        today = datetime.today()
-        delta = today - datetime_object
-        return int(delta.days)
+        formats = ['%Y-%m-%d', '%d.%m.%Y', '%d-%m-%Y', '%d/%m/%Y']
+        for format in formats:
+            try:
+                datetime_object = datetime.strptime(input_date, format)
+                today = datetime.today()
+                delta = today - datetime_object
+            except ValueError: pass
+        try: 
+            return int(delta.days)
+        except UnboundLocalError:
+            return print(f"Ой лишенько, щось не так.. {input_date} - тут щось наплутано")
 
-# Main program loop
-input_date = input("Enter a date in YYYY-MM-DD format: ")
+input_date = input("Enter a date: ")
 
-# The program will continue to prompt the user for dates until they type 'exit'
-while input_date != "exit":
-    try:
-        days_difference = get_days_from_today(input_date)
-        print(f"The number of days from {input_date} to today is: {days_difference} days.")
-    except ValueError:
-        print("Invalid date format. Please use YYYY-MM-DD.")
-    input_date = input("Enter a date in YYYY-MM-DD format (or 'exit' to quit): ")
-
-# final message to the user when they exit the program  
-print("Exiting the program. Thank you for using the date calculator! Bye!")
+days_difference = get_days_from_today(input_date)
+if days_difference is not None:
+    print(f"The number of days from {input_date} to today is: {days_difference} days.")
