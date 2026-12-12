@@ -1,5 +1,6 @@
 from datetime import datetime
 
+
 def get_days_from_today(input_date):
         formats = ['%Y-%m-%d', '%d.%m.%Y', '%d-%m-%Y', '%d/%m/%Y']
         for format in formats:
