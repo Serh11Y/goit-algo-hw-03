@@ -8,9 +8,9 @@ def get_numbers_ticket(min, max, quantity):    # перебираємо умов
         elif max < min or max > 1000:
             print(f'значення "max" не в порядку, функція повертає порожній список')
             return []
-        elif quantity not in range(min, max + 1):
-            print(f'функція повертає список порожнім, значення "quantity" не відповідає вимогам')
-            return []
+# elif quantity not in range(min, max + 1):    # відповдіно зауважень ментора - виправив неправильне виконання занотувавши зайву умову
+#     print(f'функція повертає список порожнім, значення "quantity" не відповідає вимогам')
+#     return []
         else:                                  # якщо по умовам задачі все ок повертаємо відсортовану множину із рандомними числами
             return sorted(set(random.sample(range(min, max + 1), quantity))) 
 try:                                           # якщо користувач вводить щось тіпа @$%&*! - я його до функції не пущу
